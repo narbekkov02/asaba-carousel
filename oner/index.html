@@ -380,6 +380,7 @@ var RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").
 
 /* form → WhatsApp lead */
 (function(){
+  var SHEET="https://script.google.com/macros/s/AKfycbzzsmyjJAnx5hxGD4TajbCXoR9_KiWixlEBPqWcroTeJnkFf0Jua8Fz4FdYASJDub74Zg/exec";
   var f=document.getElementById("f"),sum=document.getElementById("sum"),btn=document.getElementById("sendbtn"),btxt=document.getElementById("sendtxt");
   var F={name:"Атыңызды жазыңыз, мысалы: Ерлан",phone:"WhatsApp нөміріңізді жазыңыз",city:"Қалаңызды жазыңыз",exp:"Тәжірибеңізді таңдаңыз"};
   var L={name:"атыңызды жазыңыз",phone:"нөміріңізді жазыңыз",city:"қалаңызды жазыңыз",exp:"тәжірибеңізді таңдаңыз"};
@@ -405,6 +406,7 @@ var RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").
     sum.hidden=true;
     var msg="Сәлеметсіз бе! «Асабалық өнер» курсы туралы толық ақпарат алғым келеді.\n\nАтым: "+val("name")+"\nWhatsApp: "+val("phone")+"\nҚалам: "+val("city")+"\nТәжірибем: "+val("exp");
     var url="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+    try{fetch(SHEET,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({name:val("name"),phone:val("phone"),city:val("city"),exp:val("exp")})})}catch(x){}
     busy=true;btn.setAttribute("aria-busy","true");btxt.textContent="WhatsApp ашылып жатыр…";
     document.getElementById("walink").href=url;
     var w=null;try{w=window.open(url,"_blank")}catch(x){}
